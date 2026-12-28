@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeimeiHook — Thank you</title>
+  <link rel="icon" href="assets/cat.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="assets/cat.png" alt="MeimeiHook" class="brand-cat"><span>MeimeiHook</span></a>
+    <div class="nav-actions"><a class="btn ghost small" href="https://discord.gg/s36jK639JP" target="_blank" rel="noopener">Discord</a></div>
+  </header>
+  <main class="center-page">
+    <div class="big-check">✓</div>
+    <h2>Payment received, thank you!</h2>
+    <p>Your MeimeiHook licence key is on its way. We'll deliver it through the checkout receipt / your email and in our Discord if you opened a ticket. Enter the <code>MMH-</code> key in the MeimeiHook loader to activate it on this PC.</p>
+    <div id="keyBox" style="display:none;margin:8px 0 4px;padding:14px 20px;border:1px solid #2a2a33;border-radius:10px;background:#101014;font-family:'JetBrains Mono',Consolas,monospace;font-size:18px;letter-spacing:1px;color:#d9b8ff"></div>
+    <p id="keyNote">If you don't receive your key within a few minutes, join the Discord and open a ticket with your Stripe receipt.</p>
+    <script>
+      (function () {
+        var sid = new URLSearchParams(location.search).get("session_id");
+        if (!sid) return;
+        fetch("api/order?session_id=" + encodeURIComponent(sid)).then(function (r) { return r.text().then(function (t) { try { return JSON.parse(t); } catch (e) { return null; } }); }).then(function (j) {
+          if (j && j.key) {
+            var box = document.getElementById("keyBox"); box.style.display = "block";
+            box.textContent = j.key;
+            document.getElementById("keyNote").textContent = "Your licence key (" + j.plan + "). Enter it in the MeimeiHook loader to activate it on this PC.";
+          }
+        }).catch(function () {});
+      })();
+    </script>
+    <div class="hero-actions center">
+      <a class="btn primary" href="https://discord.gg/s36jK639JP" target="_blank" rel="noopener">Open Discord</a>
+      <a class="btn ghost" href="index.html">Back to home</a>
+    </div>
+  </main>
+  <footer>
+    <div class="foot-brand"><img src="assets/cat.png" alt=""><span>MeimeiHook</span></div>
+    <p>Not affiliated with Mojang or Microsoft. Use responsibly.</p>
+    <div class="foot-links"><a href="policies.html">Policies &amp; refunds</a></div>
+  </footer>
+</body>
+</html>
