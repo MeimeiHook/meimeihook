@@ -10,14 +10,14 @@
     toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 5200);
   }
   function friendlyError(body, status) {
-    if (status === 404 || status === 405) return "Checkout isn't live on this preview link yet - join our Discord to get access.";
+    if (status === 404 || status === 405 || status === 503) return "Checkout isn't open yet - join our Discord for access in the meantime.";
     if (body && typeof body.error === "string") {
-      if (/not configured|missing|unavailable/i.test(body.error)) return "Checkout opens very soon - join our Discord for access in the meantime.";
+      if (/not configured|missing|unavailable|not open/i.test(body.error)) return "Checkout opens very soon - join our Discord for access in the meantime.";
       if (body.error.length < 140) return body.error;
     }
     return "Checkout isn't available right now - please try again shortly or join our Discord.";
   }
-  document.querySelectorAll("[data-plan]").forEach(function (btn) {
+  document.querySelectorAll("[data-plan]:not([disabled])").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var plan = btn.getAttribute("data-plan");
       var original = btn.textContent;
